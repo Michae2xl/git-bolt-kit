@@ -1,0 +1,17 @@
+{
+  "name": "bolt-preview",
+  "owner": {
+    "name": "Michae2xl"
+  },
+  "plugins": [
+    {
+      "name": "git-bolt-guide",
+      "source": "./plugins/git-bolt-guide",
+      "description": "Review local Git Bolt setup, check the final commit and explain consent. No hook installation or downloads."
+    }
+  ],
+  "metadata": {
+    "description": "Git Bolt setup diagnostics and consent guidance.",
+    "version": "0.6.1"
+  }
+}

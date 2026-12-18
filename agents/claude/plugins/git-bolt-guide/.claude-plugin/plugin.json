@@ -1,0 +1,20 @@
+{
+  "name": "git-bolt-guide",
+  "version": "0.6.1",
+  "description": "Review local Git Bolt setup, check the final commit and explain consent. No hook installation or downloads.",
+  "author": {
+    "name": "Michae2xl"
+  },
+  "license": "MIT OR Apache-2.0",
+  "network": {
+    "hosts": []
+  },
+  "repository": "https://github.com/Michae2xl/git-bolt-kit",
+  "homepage": "https://github.com/Michae2xl/git-bolt-kit",
+  "keywords": [
+    "git",
+    "blake3",
+    "verification",
+    "diagnostics"
+  ]
+}

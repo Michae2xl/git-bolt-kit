@@ -1,0 +1,10 @@
+{
+  "name": "host",
+  "publisher": "local-pilot",
+  "description": "Disposable CI driver for the installed VSIX",
+  "version": "0.0.1",
+  "private": true,
+  "engines": { "vscode": "^1.100.0" },
+  "activationEvents": ["onStartupFinished"],
+  "main": "./index.js"
+}

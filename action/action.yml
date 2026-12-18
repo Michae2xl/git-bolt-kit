@@ -1,0 +1,27 @@
+name: Git Bolt local preview
+description: Verify the final object ID of every new commit in a complete, bounded pull request range.
+inputs:
+  base:
+    description: Full immutable base commit ID from the pull request event
+    required: true
+  head:
+    description: Full immutable head commit ID from the pull request event
+    required: true
+  mode:
+    description: "report permits absent stamps. strict requires a stamp on every new commit."
+    required: false
+    default: report
+  checkout:
+    description: "Use candidate for a separate candidate checkout or . for the workspace root"
+    default: candidate
+    required: false
+outputs:
+  checked:
+    description: Number of commits checked successfully or classified as absent
+  verified:
+    description: Number of complete, verified stamps
+  absent:
+    description: Number of missing stamps
+runs:
+  using: node24
+  main: index.js

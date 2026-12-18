@@ -1,0 +1,17 @@
+{
+  "name": "bolt-preview",
+  "plugins": [
+    {
+      "name": "git-bolt-guide",
+      "source": {
+        "source": "local",
+        "path": "./plugins/git-bolt-guide"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

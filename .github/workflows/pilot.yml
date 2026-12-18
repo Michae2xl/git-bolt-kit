@@ -1,0 +1,86 @@
+name: Kit compatibility pilot
+'on':
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: kit-pilot-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    # Run only on internal pilot PRs or by manual dispatch on the default branch.
+    if: >-
+      (github.event_name == 'pull_request' && github.event.repository.private &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify generated copies before building anything
+        run: python3 tools/sync.py --check
+      - name: Check native Git hooks and prepare packaging tools
+        run: bash tools/ci/prepare.sh
+      - name: Rebuild and verify all distribution archives
+        run: |
+          python3 tools/build.py
+          python3 tools/check-build.py
+      - name: Install the pinned release into runner temp and prepare synthetic history
+        id: history
+        run: bash tools/ci/history.sh
+      - name: Check the mixed range with the packaged JavaScript Action
+        id: report
+        uses: ./action
+        with:
+          base: ${{ steps.history.outputs.base }}
+          head: ${{ steps.history.outputs.head }}
+          mode: report
+          checkout: candidate
+      - name: Check counts, real mismatches and shallow clone rejection
+        env:
+          CHECKED: ${{ steps.report.outputs.checked }}
+          VERIFIED: ${{ steps.report.outputs.verified }}
+          ABSENT: ${{ steps.report.outputs.absent }}
+          BOLT_LIVE_ACTION: '1'
+        run: |
+          test "$CHECKED/$VERIFIED/$ABSENT" = '2/1/1'
+          node --test --test-reporter=spec tests/{action,runner,verify,distribution,compatibility,preflight,plugins,signatures,v4,desktop,range}.test.js
+      - name: Run installed VSIX in VS Code under Xvfb
+        run: bash tools/ci/editor.sh vscode
+      - name: Run the same VSIX in VSCodium under Xvfb
+        run: bash tools/ci/editor.sh codium
+  windows:
+    if: >-
+      (github.event_name == 'pull_request' && github.event.repository.private &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch))
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Verify Windows x64 download and exercise Git for Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:GIT_EXE = (Get-Command git.exe).Source
+          $env:TEMP = $env:RUNNER_TEMP
+          $env:TMP = $env:RUNNER_TEMP
+          git --version
+          $tool = Join-Path $env:RUNNER_TEMP 'b3sum.exe'
+          Invoke-WebRequest -Uri 'https://github.com/BLAKE3-team/BLAKE3/releases/download/1.8.9/b3sum_windows_x64_bin.exe' -OutFile $tool
+          if ((Get-FileHash $tool -Algorithm SHA256).Hash -ne '0c38bcc3dd1ead6a421bec85718216c542bd347c22bd00dde9972760f84ab9d1') { throw 'Invalid b3sum download' }
+          $env:BOLT_4 = node -e "require('./editor/release').install(undefined,process.env.RUNNER_TEMP).then(console.log)"
+          if ($LASTEXITCODE -ne 0) { throw 'Install failed' }
+          $expected = node -p "require('./editor/release').release().blake3"
+          $actual = (& $tool $env:BOLT_4).Split(' ')[0]
+          if ($actual -ne $expected) { throw 'BLAKE3 mismatch' }
+          & $env:BOLT_4 --version
+          node --test --test-reporter=spec tests/desktop.test.js

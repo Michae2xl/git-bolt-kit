@@ -1,0 +1,121 @@
+{
+  "name": "git-bolt-local-preview",
+  "displayName": "Git Bolt · Local Preview",
+  "version": "0.6.1",
+  "publisher": "local-preview",
+  "private": true,
+  "preview": true,
+  "description": "Verify Git history locally, review workflow pins and opt in to commit stamping per repository.",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitBoltPreview.menu",
+        "category": "Git Bolt Preview",
+        "title": "Open Setup and Status"
+      },
+      {
+        "command": "gitBoltPreview.preflight",
+        "category": "Git Bolt Preview",
+        "title": "Review Before Committing"
+      },
+      {
+        "command": "gitBoltPreview.integrity",
+        "category": "Git Bolt Preview",
+        "title": "Verify Repository Locally"
+      },
+      {
+        "command": "gitBoltPreview.pins",
+        "category": "Git Bolt Preview",
+        "title": "Verify Workflow Pins on GitHub"
+      },
+      {
+        "command": "gitBoltPreview.stamp",
+        "category": "Git Bolt Preview",
+        "title": "Enable Commit Stamping Here"
+      },
+      {
+        "command": "gitBoltPreview.verify",
+        "category": "Git Bolt Preview",
+        "title": "Enable Verification Only Here"
+      },
+      {
+        "command": "gitBoltPreview.check",
+        "category": "Git Bolt Preview",
+        "title": "Check Final HEAD"
+      },
+      {
+        "command": "gitBoltPreview.trial",
+        "category": "Git Bolt Preview",
+        "title": "Try a Disposable Repository"
+      },
+      {
+        "command": "gitBoltPreview.install",
+        "category": "Git Bolt Preview",
+        "title": "Install Verified Release"
+      },
+      {
+        "command": "gitBoltPreview.select",
+        "category": "Git Bolt Preview",
+        "title": "Select a Trusted Git Bolt Binary"
+      },
+      {
+        "command": "gitBoltPreview.disable",
+        "category": "Git Bolt Preview",
+        "title": "Undo Setup for This Repository"
+      },
+      {
+        "command": "gitBoltPreview.remove",
+        "category": "Git Bolt Preview",
+        "title": "Remove Managed Binary"
+      }
+    ]
+  },
+  "author": {
+    "name": "Michae2xl"
+  },
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Michae2xl/git-bolt-kit.git"
+  },
+  "homepage": "https://github.com/Michae2xl/git-bolt-kit",
+  "bugs": {
+    "url": "https://github.com/Michae2xl/git-bolt-kit/issues"
+  },
+  "keywords": [
+    "git",
+    "blake3",
+    "integrity",
+    "github actions",
+    "commits"
+  ],
+  "galleryBanner": {
+    "color": "#141E28",
+    "theme": "dark"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "4.0.0",
+  "source": "https://github.com/servil-software-factory/git-bolt/releases/tag/v4.0.0%2Bblake3-fbe780fa1040bc7bee333c4faf8864e51cc048f017c16a5495d1aaefb47bec67",
+  "url": "https://github.com/servil-software-factory/git-bolt/releases/download/v4.0.0%2Bblake3-fbe780fa1040bc7bee333c4faf8864e51cc048f017c16a5495d1aaefb47bec67/",
+  "assets": {
+    "darwin-arm64": {
+      "name": "git-bolt-aarch64-apple-darwin",
+      "sha256": "e25cfe893590770db1ac0fdfc195b2a7501f527b4ed5ab3821ac0a841d26dbe5",
+      "blake3": "4fd889bd905e228afeb12fa127306c29a0cd3380aa36f219d1438085d7f0d8aa"
+    },
+    "linux-arm64": {
+      "name": "git-bolt-aarch64-unknown-linux-gnu",
+      "sha256": "d3c707d80ac6bfe48bea0183f70df521388c33a619ffa34ebc2d1c68551a586f",
+      "blake3": "5b06d63fc5fb94aefa67da0d1804cf1438bd82d5a3a3f74811068b732c95068b"
+    },
+    "win32-x64": {
+      "name": "git-bolt-x86_64-pc-windows-gnu.exe",
+      "sha256": "a38d9426682dcd1690d88033b878c1423f940c629e652bdb918de25a64f59835",
+      "blake3": "f2d6f13ea9667d2e99181bb45d2ef0e4d11bbde5075859a6f1db5caf85de3c45"
+    },
+    "linux-x64": {
+      "name": "git-bolt-x86_64-unknown-linux-gnu",
+      "sha256": "85fcad237e52fceebeab6a0b5352002aa76ef9eb8fdbb1302338ad9739c15c05",
+      "blake3": "33bf51ef03c89ace0dbb8a2c14b7ec3d805b0dac3c8c294a7c72ecd12a3cbfa2"
+    }
+  }
+}
