@@ -37,11 +37,21 @@ The same change was committed in three disposable clones using Git 2.56.1 and Gi
 | Verify only | 1 | `69574a5ad603` | Stamp absent, as expected |
 | Stamp new commits | 4 | `4a3b86b3f736` | **Verified** |
 
-Git initially printed `69574a5` in all three cases. The editor checks the final HEAD because the stamping hook can change the commit ID. These are synthetic example IDs.
+Git initially printed `69574a5` in all three clones. In the third clone, stamping moved `HEAD` to `4a3b86b`. Both are abbreviated Git IDs, one before stamping and one after.
 
 Use **Review Before Committing** to check the effective hook mode and signing settings. After a commit, **Check Final HEAD** verifies the exact final ID. A stamp cannot establish author identity or code safety. An initial Notebook scan has no prior observations to compare.
 
 For 4.0.0, setup stops on failed diagnostics, including a damaged Notebook. Review `git bolt doctor` before considering any manual repair. The kit never asks the CLI to repair files or move conflicting records.
+
+## From the terminal to the editor
+
+[Zooko suggested](https://github.com/servil-software-factory/git-bolt/issues/60) showing the BLAKE3 hash and Git’s SHA-1 commit ID side by side in the terminal. [John Servil shipped that change in Git Bolt](https://github.com/servil-software-factory/git-bolt/pull/62). Both values identify the **same stamped commit**.
+
+Git Bolt Kit is my independent contribution. It brings the final commit check into VS Code and VSCodium.
+
+I also contributed [PR #32 to the Git Bolt App](https://github.com/servil-software-factory/git-bolt-app/pull/32). The merged change puts failures first when a pull request summary would exceed 60 KiB. The App still checks every commit.
+
+— [@Michae2xl](https://github.com/Michae2xl)
 
 ## Check the receiving project before stamping
 
